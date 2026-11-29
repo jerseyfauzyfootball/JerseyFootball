@@ -251,30 +251,37 @@ function retroLogoSVG(p){
 }
 
 function galleryFor(p){
+ if(p.retro){
+  return [
+   {t:'img',src:PHOTOS[p.id],label:'Tampilan depan'},
+   {t:'retroback',src:`images/retro-detail/${p.id}-back.jpg`,label:'Tampilan punggung'},
+   {t:'retrologo',src:`images/retro-detail/${p.id}-logo.jpg`,label:'Detail logo'},
+   {t:'svg',v:2,label:'Detail bahan'}
+  ];
+ }
  if(p.img.length){
   const labels=['Tampilan depan','Tampilan punggung','Detail logo'];
   const g=p.img.map((src,i)=>({t:'img',src,label:labels[i]||'Foto produk'}));
   g.push({t:'svg',v:2,label:'Detail bahan'});
   return g;
  }
- if(p.retro){
-  return [
-   {t:'img',src:PHOTOS[p.id],label:'Tampilan depan'},
-   {t:'svg',v:1,label:'Tampilan punggung'},
-   {t:'retrologo',label:'Detail logo'},
-   {t:'svg',v:2,label:'Detail bahan'}
-  ];
- }
  return [{t:'svg',v:0,label:'Tampilan depan'},{t:'svg',v:1,label:'Tampilan punggung'},{t:'svg',v:2,label:'Detail bahan'}];
+}
+function retroImgFallback(el,id,type){
+ const p=P.find(x=>x.id===id);
+ if(!p)return;
+ el.outerHTML=type==='back'?jerseySVG(p,1):retroLogoSVG(p);
 }
 function viewMarkup(p,g){
  if(g.t==='img')return `<img src="${g.src}" alt="Jersey ${esc(p.club)} ${esc(g.label)}" loading="lazy" onerror="imgFallback(this,${p.id},0)">`;
- if(g.t==='retrologo')return retroLogoSVG(p);
+ if(g.t==='retroback')return `<img src="${g.src}" alt="Jersey ${esc(p.club)} punggung" loading="lazy" onerror="retroImgFallback(this,${p.id},'back')">`;
+ if(g.t==='retrologo')return `<img src="${g.src}" alt="Detail logo ${esc(p.club)}" loading="lazy" onerror="retroImgFallback(this,${p.id},'logo')">`;
  return jerseySVG(p,g.v);
 }
 function thumbView(p,g){
  if(g.t==='img')return `<img src="${g.src}" alt="" loading="lazy" onerror="imgFallback(this,${p.id},0)">`;
- if(g.t==='retrologo')return retroLogoSVG(p);
+ if(g.t==='retroback')return `<img src="${g.src}" alt="" loading="lazy" onerror="retroImgFallback(this,${p.id},'back')">`;
+ if(g.t==='retrologo')return `<img src="${g.src}" alt="" loading="lazy" onerror="retroImgFallback(this,${p.id},'logo')">`;
  return jerseySVG(p,g.v);
 }
 function descFor(p){
