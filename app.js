@@ -203,9 +203,8 @@ $('#grid').onclick=e=>{
 
 function galleryFor(p){
  if(p.img.length){
-  const labels=['Tampilan depan','Detail logo','Detail bahan'];
+  const labels=['Tampilan depan','Tampilan punggung','Detail bahan'];
   const g=p.img.map((src,i)=>({t:'img',src,label:labels[i]||'Foto produk'}));
-  g.push({t:'svg',v:1,label:'Tampilan punggung'});
   return g;
  }
  return [{t:'svg',v:0,label:'Tampilan depan'},{t:'svg',v:1,label:'Tampilan punggung'},{t:'svg',v:2,label:'Detail bahan'}];
