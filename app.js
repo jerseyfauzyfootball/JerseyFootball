@@ -201,6 +201,55 @@ $('#grid').onclick=e=>{
  if(open)openModal(+open.dataset.open);
 };
 
+function retroLogoSVG(p){
+ const u='rl'+(uid++);
+ const c1=p.c1||'#c8102e', c2=p.c2||'#111111', tx=p.tx||'#ffffff';
+ const initials=esc(p.club.split(' ').map(w=>w[0]).join('').slice(0,3));
+ const clubName=esc(p.club.toUpperCase());
+ const seasonText=esc(p.season);
+ const sponsorText=esc(p.sponsor||'');
+ // Retro aged paper background
+ const bg=`<defs>
+  <radialGradient id="rbg${u}" cx="50%" cy="50%" r="70%">
+   <stop offset="0" stop-color="#2a1a0a"/>
+   <stop offset="1" stop-color="#0d0905"/>
+  </radialGradient>
+  <radialGradient id="rglow${u}" cx="50%" cy="50%" r="55%">
+   <stop offset="0" stop-color="${c1}" stop-opacity=".28"/>
+   <stop offset="1" stop-color="${c1}" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="blur${u}"><feGaussianBlur stdDeviation="8"/></filter>
+ </defs>
+ <rect width="260" height="310" fill="url(#rbg${u})"/>
+ <rect width="260" height="310" fill="url(#rglow${u})"/>`;
+ // Decorative ring behind crest
+ const ring=`<circle cx="130" cy="148" r="90" fill="none" stroke="${c1}" stroke-opacity=".12" stroke-width="28"/>
+ <circle cx="130" cy="148" r="90" fill="none" stroke="${tx}" stroke-opacity=".06" stroke-width="1"/>
+ <circle cx="130" cy="148" r="62" fill="${c1}" fill-opacity=".1" stroke="${c1}" stroke-opacity=".3" stroke-width="1.5"/>`;
+ // Shield crest (larger, centred)
+ const shield=`<g transform="translate(130 148)">
+  <path d="M-38 -48 H38 V14 Q0 48 -38 14 Z" fill="${c1}" stroke="${tx}" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M-38 -48 H38 V14 Q0 48 -38 14 Z" fill="url(#rglow${u})" opacity=".6"/>
+  <text y="-14" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="28" fill="${tx}" letter-spacing="1" opacity=".95">${initials}</text>
+  <path d="M0 -58 l3.6 7.3 8.1 1.2-5.8 5.7 1.4 8.1-7.3-3.8-7.3 3.8 1.4-8.1-5.8-5.7 8.1-1.2z" fill="#f5d020" opacity=".9"/>
+  <text y="34" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="600" font-size="6" fill="${tx}" letter-spacing="2" opacity=".7">FOOTBALL CLUB</text>
+ </g>`;
+ // Corner decorations
+ const corners=`<path d="M18 18 L42 18 L18 42 Z" fill="${c1}" opacity=".3"/>
+ <path d="M242 18 L218 18 L242 42 Z" fill="${c1}" opacity=".3"/>
+ <path d="M18 292 L42 292 L18 268 Z" fill="${c1}" opacity=".3"/>
+ <path d="M242 292 L218 292 L242 268 Z" fill="${c1}" opacity=".3"/>`;
+ // Top & bottom text
+ const labels2=`<text x="130" y="52" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="11" fill="${tx}" letter-spacing="4" opacity=".5">JERZI · RETRO CLASSIC</text>
+ <text x="130" y="68" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="22" fill="${tx}" letter-spacing="2" opacity=".9">${clubName}</text>
+ <text x="130" y="246" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="14" fill="${tx}" letter-spacing="3" opacity=".8">${seasonText}</text>
+ <text x="130" y="264" text-anchor="middle" font-family="Barlow,sans-serif" font-size="9" fill="${tx}" letter-spacing="2" opacity=".5">${sponsorText}</text>
+ <path d="M50 240 H210" stroke="${tx}" stroke-opacity=".15" stroke-width="1"/>
+ <path d="M50 76 H210" stroke="${tx}" stroke-opacity=".15" stroke-width="1"/>
+ <text x="130" y="290" text-anchor="middle" font-family="Barlow,sans-serif" font-size="6" fill="${tx}" letter-spacing="2" opacity=".35">GRADE ${esc(p.grade).toUpperCase()}</text>`;
+ return `<svg viewBox="0 0 260 310" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Detail logo ${esc(p.club)}">${bg}${corners}${ring}${shield}${labels2}</svg>`;
+}
+
 function galleryFor(p){
  if(p.img.length){
   const labels=['Tampilan depan','Tampilan punggung','Detail logo'];
@@ -208,14 +257,24 @@ function galleryFor(p){
   g.push({t:'svg',v:2,label:'Detail bahan'});
   return g;
  }
+ if(p.retro){
+  return [
+   {t:'img',src:PHOTOS[p.id],label:'Tampilan depan'},
+   {t:'svg',v:1,label:'Tampilan punggung'},
+   {t:'retrologo',label:'Detail logo'},
+   {t:'svg',v:2,label:'Detail bahan'}
+  ];
+ }
  return [{t:'svg',v:0,label:'Tampilan depan'},{t:'svg',v:1,label:'Tampilan punggung'},{t:'svg',v:2,label:'Detail bahan'}];
 }
 function viewMarkup(p,g){
  if(g.t==='img')return `<img src="${g.src}" alt="Jersey ${esc(p.club)} ${esc(g.label)}" loading="lazy" onerror="imgFallback(this,${p.id},0)">`;
+ if(g.t==='retrologo')return retroLogoSVG(p);
  return jerseySVG(p,g.v);
 }
 function thumbView(p,g){
  if(g.t==='img')return `<img src="${g.src}" alt="" loading="lazy" onerror="imgFallback(this,${p.id},0)">`;
+ if(g.t==='retrologo')return retroLogoSVG(p);
  return jerseySVG(p,g.v);
 }
 function descFor(p){
