@@ -55,7 +55,7 @@ P.forEach(p=>{
  p.sale=p.off?roundK(p.price*(1-p.off/100)):p.price;
  p.was=p.off?p.price:0;
  const hasDetail=p.id>=1&&p.id<=19;
- p.img=PHOTOS[p.id]?(hasDetail?[PHOTOS[p.id],`images/detail/${p.id}-1.jpg`,`images/detail/${p.id}-2.jpg`]:[PHOTOS[p.id]]):[];
+ p.img=PHOTOS[p.id]?(hasDetail?[PHOTOS[p.id],`images/detail/${p.id}-2.jpg`,`images/detail/${p.id}-1.jpg`]:[PHOTOS[p.id]]):[];
 });
 
 const sizePrice=(p,s)=>p.sale+(SIZE_ADD[s]||0);
@@ -203,8 +203,9 @@ $('#grid').onclick=e=>{
 
 function galleryFor(p){
  if(p.img.length){
-  const labels=['Tampilan depan','Tampilan punggung','Detail bahan'];
+  const labels=['Tampilan depan','Tampilan punggung','Detail logo'];
   const g=p.img.map((src,i)=>({t:'img',src,label:labels[i]||'Foto produk'}));
+  g.push({t:'svg',v:2,label:'Detail bahan'});
   return g;
  }
  return [{t:'svg',v:0,label:'Tampilan depan'},{t:'svg',v:1,label:'Tampilan punggung'},{t:'svg',v:2,label:'Detail bahan'}];
