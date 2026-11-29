@@ -251,27 +251,36 @@ function retroLogoSVG(p){
 }
 
 function galleryFor(p){
+ const backSrc=p.retro?`images/retro-back/${p.id}-back.jpg`:`images/detail/${p.id}-2.jpg`;
  if(p.img.length){
-  return [{t:'img',src:p.img[0],label:'Tampilan depan'}];
+  return [
+   {t:'img',src:p.img[0],label:'Tampilan depan'},
+   {t:'back',src:backSrc,label:'Tampilan punggung'}
+  ];
  }
  return [{t:'svg',v:0,label:'Tampilan depan'}];
 }
-function retroImgFallback(el,id,type){
- const p=P.find(x=>x.id===id);
- if(!p)return;
- el.outerHTML=type==='back'?jerseySVG(p,1):retroLogoSVG(p);
-}
 function viewMarkup(p,g){
  if(g.t==='img')return `<img src="${g.src}" alt="Jersey ${esc(p.club)} ${esc(g.label)}" loading="lazy" onerror="imgFallback(this,${p.id},0)">`;
- if(g.t==='retroback')return `<img src="${g.src}" alt="Jersey ${esc(p.club)} punggung" loading="lazy" onerror="retroImgFallback(this,${p.id},'back')">`;
- if(g.t==='retrologo')return `<img src="${g.src}" alt="Detail logo ${esc(p.club)}" loading="lazy" onerror="retroImgFallback(this,${p.id},'logo')">`;
+ if(g.t==='back')return `<img src="${g.src}" alt="Jersey ${esc(p.club)} punggung" loading="lazy" onerror="hideBackTab(this)">`;
  return jerseySVG(p,g.v);
 }
 function thumbView(p,g){
  if(g.t==='img')return `<img src="${g.src}" alt="" loading="lazy" onerror="imgFallback(this,${p.id},0)">`;
- if(g.t==='retroback')return `<img src="${g.src}" alt="" loading="lazy" onerror="retroImgFallback(this,${p.id},'back')">`;
- if(g.t==='retrologo')return `<img src="${g.src}" alt="" loading="lazy" onerror="retroImgFallback(this,${p.id},'logo')">`;
+ if(g.t==='back')return `<img src="${g.src}" alt="" loading="lazy" onerror="hideBackTab(this)">`;
  return jerseySVG(p,g.v);
+}
+function hideBackTab(el){
+ const btn=el.closest('.th');
+ if(btn){
+  btn.style.display='none';
+  // if this tab was active, switch back to first tab
+  if(btn.classList.contains('on')){
+   const first=$$('#mThumbs .th')[0];
+   if(first)first.click();
+  }
+ }
+ el.closest('#mMain')&&(el.style.display='none');
 }
 function descFor(p){
  return p.grade==='Player Issue'
