@@ -251,21 +251,10 @@ function retroLogoSVG(p){
 }
 
 function galleryFor(p){
- if(p.retro){
-  return [
-   {t:'img',src:PHOTOS[p.id],label:'Tampilan depan'},
-   {t:'retroback',src:`images/retro-detail/${p.id}-back.jpg`,label:'Tampilan punggung'},
-   {t:'retrologo',src:`images/retro-detail/${p.id}-logo.jpg`,label:'Detail logo'},
-   {t:'svg',v:2,label:'Detail bahan'}
-  ];
- }
  if(p.img.length){
-  const labels=['Tampilan depan','Tampilan punggung','Detail logo'];
-  const g=p.img.map((src,i)=>({t:'img',src,label:labels[i]||'Foto produk'}));
-  g.push({t:'svg',v:2,label:'Detail bahan'});
-  return g;
+  return [{t:'img',src:p.img[0],label:'Tampilan depan'}];
  }
- return [{t:'svg',v:0,label:'Tampilan depan'},{t:'svg',v:1,label:'Tampilan punggung'},{t:'svg',v:2,label:'Detail bahan'}];
+ return [{t:'svg',v:0,label:'Tampilan depan'}];
 }
 function retroImgFallback(el,id,type){
  const p=P.find(x=>x.id===id);
