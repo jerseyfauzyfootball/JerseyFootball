@@ -3,13 +3,13 @@ const SIZES=['S','M','L','XL','XXL'];
 const SIZE_ADD={S:-10000,M:0,L:10000,XL:20000,XXL:30000};
 const CHEST={S:'52 x 69',M:'55 x 71',L:'58 x 73',XL:'61 x 75',XXL:'64 x 77'};
 const PHOTOS={
- 1:'images/opt/1.jpg',2:'images/opt/2.jpg',3:'images/opt/3.jpg',4:'images/opt/4.jpg',5:'images/opt/5.jpg',
- 6:'images/opt/6.jpg',7:'images/opt/7.jpg',8:'images/opt/8.jpg',9:'images/opt/9.jpg',10:'images/opt/10.jpg',
- 11:'images/opt/11.jpg',12:'images/opt/12.jpg',13:'images/opt/13.jpg',14:'images/opt/14.jpg',15:'images/opt/15.jpg',
- 16:'images/opt/16.jpg',17:'images/opt/17.jpg',18:'images/opt/18.jpg',19:'images/opt/19.jpg',
- 21:'images/retro/liverpool.png',22:'images/retro/arsenal.png',
- 24:'images/retro/ac_milan.png',25:'images/retro/barca.png',26:'images/retro/real_madrid.png',
- 37:'images/retro/chelsea.png',38:'images/retro/juventus.png'
+ 1:'images/opt/1.webp',2:'images/opt/2.webp',3:'images/opt/3.webp',4:'images/opt/4.webp',5:'images/opt/5.webp',
+ 6:'images/opt/6.webp',7:'images/opt/7.webp',8:'images/opt/8.webp',9:'images/opt/9.webp',10:'images/opt/10.webp',
+ 11:'images/opt/11.webp',12:'images/opt/12.webp',13:'images/opt/13.webp',14:'images/opt/14.webp',15:'images/opt/15.webp',
+ 16:'images/opt/16.webp',17:'images/opt/17.webp',18:'images/opt/18.webp',19:'images/opt/19.webp',
+ 21:'images/retro/liverpool.webp',22:'images/retro/arsenal.webp',
+ 24:'images/retro/ac_milan.webp',25:'images/retro/barca.webp',26:'images/retro/real_madrid.webp',
+ 37:'images/retro/chelsea.webp',38:'images/retro/juventus.webp'
 };
 
 const P=[
@@ -55,7 +55,7 @@ P.forEach(p=>{
  p.sale=p.off?roundK(p.price*(1-p.off/100)):p.price;
  p.was=p.off?p.price:0;
  const hasDetail=p.id>=1&&p.id<=19;
- p.img=PHOTOS[p.id]?(hasDetail?[PHOTOS[p.id],`images/detail/${p.id}-2.jpg`,`images/detail/${p.id}-1.jpg`]:[PHOTOS[p.id]]):[];
+ p.img=PHOTOS[p.id]?(hasDetail?[PHOTOS[p.id],`images/detail/${p.id}-2.webp`,`images/detail/${p.id}-1.webp`]:[PHOTOS[p.id]]):[];
 });
 
 const sizePrice=(p,s)=>p.sale+(SIZE_ADD[s]||0);
@@ -135,11 +135,29 @@ function thumbMarkup(p){
   ? `<img src="${p.img[0]}" alt="${esc(p.club)}" loading="lazy" onerror="imgFallback(this,${p.id},0)">`
   : jerseySVG(p,0);
 }
+function backSrcFor(p){
+ if(p.retro)return `images/retro-back/${p.id}-back.webp`;
+ if(p.id>=1&&p.id<=19)return `images/detail/${p.id}-2.webp`;
+ return '';
+}
+function hoverFallback(el,id){
+ const p=P.find(x=>x.id===id);
+ if(!p)return el.remove();
+ const d=document.createElement('div');
+ d.className='hover-img hover-svg';
+ d.innerHTML=jerseySVG(p,1);
+ el.replaceWith(d);
+}
+function hoverMarkup(p){
+ const src=backSrcFor(p);
+ if(src)return `<img class="hover-img" src="${src}" alt="Jersey ${esc(p.club)} punggung" loading="lazy" onerror="hoverFallback(this,${p.id})">`;
+ return `<div class="hover-img hover-svg">${jerseySVG(p,1)}</div>`;
+}
 function card(p,i,animate=true){
  const s=minSize(p), pr=sizePrice(p,s), was=sizeWas(p,s);
  const delay=animate?` style="--d:${(i%4)*55}ms"`:'';
  const badgeNew=p.id>19&&!p.retro?'<span class="badge new">Baru</span>':'';
- const hover=p.img.length>1?`<img class="hover-img" src="${p.img[1]}" alt="" loading="lazy" onerror="this.remove()">`:'';
+ const hover=hoverMarkup(p);
  return `<article class="card${animate?'':' show'}"${delay}><div class="card-media" data-open="${p.id}" aria-label="Lihat ${esc(p.club)}">${cardMedia(p)}${hover}<div class="card-shade"></div><div class="badges">${p.off?`<span class="badge off">−${p.off}%</span>`:''}${p.retro?'<span class="badge retro">Retro</span>':''}${badgeNew}<span class="badge type">${p.type}</span></div><span class="quick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div><div class="card-info"><div class="card-meta"><span>${p.liga}</span><span>${p.grade}</span></div><h3 data-open="${p.id}">${p.club}</h3><div class="size-line">${p.season} · ${p.sz.join(' · ')}</div><div class="price-row"><span class="price">${p.sz.length>1?'<small>Mulai</small> ':''}${rp(pr)}</span>${was?`<span class="was">${rp(was)}</span>`:''}${p.off?`<span class="save">Hemat ${p.off}%</span>`:''}</div><button class="btn card-buy" data-buy="${p.id}">Pilih ukuran <span class="arr">→</span></button></div></article>`;
 }
 
@@ -487,7 +505,7 @@ function setManual(on){$('#manBox').hidden=!on;$('#locFg').hidden=on;$('#manTogg
 $('#manToggle').onclick=()=>setManual($('#manBox').hidden);
 $('#oKodePos').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'')};
 let pay='';
-const PAYNOTE={'Transfer Bank':'Nomor rekening dikirim admin lewat WhatsApp setelah pesanan masuk.','QRIS':'Kode QRIS dikirim admin lewat WhatsApp setelah pesanan masuk.','E-Wallet':'Nomor e-wallet dikirim admin lewat WhatsApp setelah pesanan masuk.','COD':'Bayar ke kurir saat barang tiba. Ketersediaan COD dikonfirmasi admin.'};
+const PAYNOTE={'Transfer Bank':'Nomor rekening dikirim admin lewat WhatsApp setelah pesanan masuk.','E-Wallet':'Nomor e-wallet dikirim admin lewat WhatsApp setelah pesanan masuk.','COD':'Bayar ke kurir saat barang tiba. Ketersediaan COD dikonfirmasi admin.'};
 $('#payOpts').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;pay=b.dataset.p;$$('#payOpts .chip').forEach(x=>x.classList.toggle('on',x===b));$('#payNote').textContent=PAYNOTE[pay];$('#ofErr').textContent=''};
 $('#checkout').onclick=()=>{
  if(!cart.length)return;

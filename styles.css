@@ -252,6 +252,10 @@ select.in option{background:var(--ink2);color:var(--bone)}
 .foot h4{font-size:22px;letter-spacing:.04em;margin-bottom:10px;color:var(--bone)}
 .foot p,.foot li{color:var(--mute);font-size:13px;line-height:1.65}
 .foot ul{display:grid;gap:6px}
+.foot-contact{gap:9px!important}
+.foot-contact li,.foot-contact a{display:inline-flex;align-items:center;gap:8px}
+.foot-contact .fi{width:15px;height:15px;flex-shrink:0;color:var(--red2);opacity:.9}
+.foot-contact a:hover .fi{opacity:1}
 .foot a:hover{color:var(--red2)}
 .foot-brand p{max-width:30ch;margin:10px 0 14px}
 .foot-tags{display:flex;gap:6px;flex-wrap:wrap}
@@ -467,6 +471,8 @@ textarea.in{resize:vertical;min-height:70px}
  .announce-track,.ticker-track{animation:none!important}
 }
 .card-media .hover-img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.card-media .hover-svg{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#241b19,#100d0c)}
+.card-media .hover-svg svg{width:100%;height:100%}
 .card:hover .card-media .hover-img{opacity:1}
 @keyframes pricePop{0%{transform:translateY(3px) scale(.96);color:var(--red2)}100%{transform:none;color:var(--bone)}}
 .m-price.pop{animation:pricePop .32s cubic-bezier(.2,.8,.2,1)}

@@ -1,310 +1,515 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JERZI — Jersey Klub, Timnas & Koleksi Retro</title>
-<meta name="description" content="Toko jersey klub Eropa, Liga Indonesia, dan Timnas Indonesia. Grade Ori dan Player Issue, harga menyesuaikan ukuran, diskon musim ini, kirim seluruh Indonesia.">
-<meta name="theme-color" content="#e4202b">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<noscript><style>.reveal,.card{opacity:1!important;transform:none!important}</style></noscript>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JERZI — Jersey Klub, Timnas & Koleksi Retro</title>
+    <meta name="description"
+        content="Toko jersey klub Eropa, Liga Indonesia, dan Timnas Indonesia. Grade Ori dan Player Issue, harga menyesuaikan ukuran, diskon musim ini, kirim seluruh Indonesia.">
+    <meta name="theme-color" content="#e4202b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <noscript>
+        <style>
+            .reveal,
+            .card {
+                opacity: 1 !important;
+                transform: none !important
+            }
+        </style>
+    </noscript>
 </head>
+
 <body>
-<div class="progress" id="progress" aria-hidden="true"></div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
 
-<div class="announce" aria-hidden="true">
- <div class="announce-track">
-  <span>Diskon hingga 20% <i></i> Grade Ori &amp; Player Issue <i></i> Garansi tukar ukuran 7 hari <i></i> Kirim seluruh Indonesia <i></i></span>
-  <span>Diskon hingga 20% <i></i> Grade Ori &amp; Player Issue <i></i> Garansi tukar ukuran 7 hari <i></i> Kirim seluruh Indonesia <i></i></span>
-  <span>Diskon hingga 20% <i></i> Grade Ori &amp; Player Issue <i></i> Garansi tukar ukuran 7 hari <i></i> Kirim seluruh Indonesia <i></i></span>
- </div>
-</div>
-
-<header id="header">
- <div class="wrap nav">
-  <a href="#beranda" class="logo" aria-label="JERZI beranda"><span class="logo-mark" aria-hidden="true"></span>JER<b>ZI</b></a>
-  <nav class="menu" id="menu" aria-label="Menu utama">
-   <a href="#beranda">Beranda</a>
-   <a href="#katalog">Katalog</a>
-   <a href="#tentang">Kenapa JERZI</a>
-   <a href="#testimoni">Ulasan</a>
-   <a href="#kontak">Kontak</a>
-  </nav>
-  <div class="nav-r">
-   <button class="cart-btn" id="cartBtn" aria-label="Buka keranjang">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
-    <span class="cnt" id="cnt">0</span>
-    <span class="cart-label">Keranjang</span>
-   </button>
-   <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  </div>
- </div>
-</header>
-<div class="mscrim" id="mscrim" aria-hidden="true"></div>
-
-<main>
-<section class="hero" id="beranda">
- <div class="wrap hero-grid">
-  <div class="hero-copy">
-   <span class="eyebrow"><i></i>Season 2026 · Merah Putih Edition</span>
-   <h1>Tribun<br>mulai dari<br><em>jersey-mu</em></h1>
-   <p>Jersey klub Eropa, Liga Indonesia, Timnas, sampai koleksi retro. Bahan Grade Ori atau Player Issue. Pilih ukuran, harga otomatis menyesuaikan.</p>
-   <div class="acts">
-    <a href="#katalog" class="btn primary">Belanja sekarang <span class="arr">→</span></a>
-    <button class="btn ghost" id="heroView">Lihat jersey Timnas</button>
-   </div>
-   <div class="hero-stats">
-    <div class="stat"><b id="statJersey">26</b><span>Jersey pilihan</span></div>
-    <div class="stat"><b>7</b><span>Liga &amp; timnas</span></div>
-    <div class="stat"><b>4.9</b><span>Rating pembeli</span></div>
-   </div>
-  </div>
-  <div class="stage">
-   <div class="bignum" aria-hidden="true">10</div>
-   <figure class="hero-card" id="heroCard">
-    <div class="hero-photo">
-     <div class="hero-art" id="heroArt" aria-hidden="true"></div>
-     <img id="heroImg" src="images/opt/12.jpg" alt="Jersey Timnas Indonesia" loading="eager" decoding="async" onerror="this.remove()">
-     <figcaption class="hero-cap">
-      <div><b id="heroName">Timnas Indonesia · Home</b><span id="heroPrice">Rp 399.000</span></div>
-      <span class="hero-off" id="heroOff">−15%</span>
-     </figcaption>
+    <div class="announce" aria-hidden="true">
+        <div class="announce-track">
+            <span>Diskon hingga 20% <i></i> Grade Ori &amp; Player Issue <i></i> Garansi tukar ukuran 7 hari <i></i>
+                Kirim seluruh Indonesia <i></i></span>
+            <span>Diskon hingga 20% <i></i> Grade Ori &amp; Player Issue <i></i> Garansi tukar ukuran 7 hari <i></i>
+                Kirim seluruh Indonesia <i></i></span>
+            <span>Diskon hingga 20% <i></i> Grade Ori &amp; Player Issue <i></i> Garansi tukar ukuran 7 hari <i></i>
+                Kirim seluruh Indonesia <i></i></span>
+        </div>
     </div>
-    <span class="float-chip fc1">Player Issue</span>
-    <span class="float-chip fc2">S–XXL</span>
-   </figure>
-   <div class="hero-note"><span class="dot"></span>Best seller musim ini <b id="heroOld">Rp 469.000</b></div>
-  </div>
- </div>
- <div class="hero-ticker" aria-hidden="true">
-  <div class="ticker-track">
-   <span>Grade Ori <i>★</i> Player Issue <i>★</i> Retro Classic <i>★</i> Timnas Indonesia <i>★</i> Liga Indonesia <i>★</i> Eropa <i>★</i></span>
-   <span>Grade Ori <i>★</i> Player Issue <i>★</i> Retro Classic <i>★</i> Timnas Indonesia <i>★</i> Liga Indonesia <i>★</i> Eropa <i>★</i></span>
-  </div>
- </div>
-</section>
 
-<section id="kategori">
- <div class="wrap">
-  <div class="section-head reveal">
-   <div><span class="eyebrow"><i></i>Jelajahi koleksi</span><h2>Pilih <span class="accent">liga</span></h2></div>
-   <p>Dari Premier League sampai Liga Indonesia. Ketuk satu liga untuk memfilter katalog.</p>
-  </div>
-  <div class="cats" id="cats"></div>
- </div>
-</section>
+    <header id="header">
+        <div class="wrap nav">
+            <a href="#beranda" class="logo" aria-label="JERZI beranda"><span class="logo-mark"
+                    aria-hidden="true"></span>JER<b>ZI</b></a>
+            <nav class="menu" id="menu" aria-label="Menu utama">
+                <a href="#beranda">Beranda</a>
+                <a href="#katalog">Katalog</a>
+                <a href="#tentang">Kenapa JERZI</a>
+                <a href="#testimoni">Ulasan</a>
+                <a href="#kontak">Kontak</a>
+            </nav>
+            <div class="nav-r">
+                <button class="cart-btn" id="cartBtn" aria-label="Buka keranjang">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 8H6" />
+                        <circle cx="9.5" cy="20" r="1.3" />
+                        <circle cx="17" cy="20" r="1.3" />
+                    </svg>
+                    <span class="cnt" id="cnt">0</span>
+                    <span class="cart-label">Keranjang</span>
+                </button>
+                <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><svg viewBox="0 0 24 24"
+                        aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16" />
+                    </svg></button>
+            </div>
+        </div>
+    </header>
+    <div class="mscrim" id="mscrim" aria-hidden="true"></div>
 
-<section id="katalog">
- <div class="wrap">
-  <div class="section-head reveal">
-   <div><span class="eyebrow"><i></i>Katalog lengkap</span><h2>Koleksi <span class="accent">jersey</span></h2></div>
-   <p>Foto produk asli untuk jersey terbaru, ilustrasi detail untuk koleksi retro. Semua ukuran tersedia dengan harga berbeda per ukuran.</p>
-  </div>
+    <main>
+        <section class="hero" id="beranda">
+            <div class="wrap hero-grid">
+                <div class="hero-copy">
+                    <span class="eyebrow"><i></i>Season 2026 · Merah Putih Edition</span>
+                    <h1>Tribun<br>mulai dari<br><em>jersey-mu</em></h1>
+                    <p>Jersey klub Eropa, Liga Indonesia, Timnas, sampai koleksi retro. Bahan Grade Ori atau Player
+                        Issue. Pilih ukuran, harga otomatis menyesuaikan.</p>
+                    <div class="acts">
+                        <a href="#katalog" class="btn primary">Belanja sekarang <span class="arr">→</span></a>
+                        <button class="btn ghost" id="heroView">Lihat jersey Timnas</button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat"><b id="statJersey">26</b><span>Jersey pilihan</span></div>
+                        <div class="stat"><b>7</b><span>Liga &amp; timnas</span></div>
+                        <div class="stat"><b>4.9</b><span>Rating pembeli</span></div>
+                    </div>
+                </div>
+                <div class="stage">
+                    <div class="bignum" aria-hidden="true">10</div>
+                    <figure class="hero-card" id="heroCard">
+                        <div class="hero-photo">
+                            <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+                            <img id="heroImg" src="images/opt/12.webp" alt="Jersey Timnas Indonesia" loading="eager"
+                                decoding="async" onerror="this.remove()">
+                            <figcaption class="hero-cap">
+                                <div><b id="heroName">Timnas Indonesia · Home</b><span id="heroPrice">Rp 399.000</span>
+                                </div>
+                                <span class="hero-off" id="heroOff">−15%</span>
+                            </figcaption>
+                        </div>
+                        <span class="float-chip fc1">Player Issue</span>
+                        <span class="float-chip fc2">S–XXL</span>
+                    </figure>
+                    <div class="hero-note"><span class="dot"></span>Best seller musim ini <b id="heroOld">Rp 469.000</b>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-ticker" aria-hidden="true">
+                <div class="ticker-track">
+                    <span>Grade Ori <i>★</i> Player Issue <i>★</i> Retro Classic <i>★</i> Timnas Indonesia <i>★</i> Liga
+                        Indonesia <i>★</i> Eropa <i>★</i></span>
+                    <span>Grade Ori <i>★</i> Player Issue <i>★</i> Retro Classic <i>★</i> Timnas Indonesia <i>★</i> Liga
+                        Indonesia <i>★</i> Eropa <i>★</i></span>
+                </div>
+            </div>
+        </section>
 
-  <div class="filters">
-   <div class="filter-row main-row">
-    <div class="search-wrap">
-     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
-     <input class="in" id="q" type="search" placeholder="Cari klub, liga, musim, atau retro" autocomplete="off">
+        <section id="kategori">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <div><span class="eyebrow"><i></i>Jelajahi koleksi</span>
+                        <h2>Pilih <span class="accent">liga</span></h2>
+                    </div>
+                    <p>Dari Premier League sampai Liga Indonesia. Ketuk satu liga untuk memfilter katalog.</p>
+                </div>
+                <div class="cats" id="cats"></div>
+            </div>
+        </section>
+
+        <section id="katalog">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <div><span class="eyebrow"><i></i>Katalog lengkap</span>
+                        <h2>Koleksi <span class="accent">jersey</span></h2>
+                    </div>
+                    <p>Foto produk asli untuk jersey terbaru, ilustrasi detail untuk koleksi retro. Semua ukuran
+                        tersedia dengan harga berbeda per ukuran.</p>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-row main-row">
+                        <div class="search-wrap">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="M16 16l5 5" />
+                            </svg>
+                            <input class="in" id="q" type="search" placeholder="Cari klub, liga, musim, atau retro"
+                                autocomplete="off">
+                        </div>
+                        <select class="in" id="fClub" aria-label="Filter klub"></select>
+                        <select class="in" id="fLiga" aria-label="Filter liga"></select>
+                        <select class="in" id="fPrice" aria-label="Filter harga">
+                            <option value="0">Semua harga</option>
+                            <option value="1">Di bawah Rp 350.000</option>
+                            <option value="2">Rp 350.000 – 450.000</option>
+                            <option value="3">Di atas Rp 450.000</option>
+                        </select>
+                        <select class="in" id="fSort" aria-label="Urutkan produk">
+                            <option value="featured">Pilihan JERZI</option>
+                            <option value="new">Terbaru</option>
+                            <option value="low">Harga terendah</option>
+                            <option value="high">Harga tertinggi</option>
+                            <option value="disc">Diskon terbesar</option>
+                        </select>
+                    </div>
+                    <div class="filter-row sub-row">
+                        <div class="chips" id="tags">
+                            <button class="chip on" data-tag="">Semua</button>
+                            <button class="chip" data-tag="promo">Lagi diskon</button>
+                            <button class="chip" data-tag="retro">Koleksi retro</button>
+                            <button class="chip" data-tag="player">Player Issue</button>
+                        </div>
+                        <div class="toolbar-meta"><span id="resCount">26 jersey ditemukan</span><button id="reset">Reset
+                                filter</button></div>
+                    </div>
+                </div>
+
+                <div class="grid" id="grid"></div>
+                <div class="more-wrap"><button class="btn ghost" id="more" hidden>Muat lebih banyak</button></div>
+            </div>
+        </section>
+
+        <section class="perks" id="tentang">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <div><span class="eyebrow light"><i></i>Kenapa JERZI</span>
+                        <h2>Bukan sekadar <span>jersey</span></h2>
+                    </div>
+                    <p>Kamu tahu persis bahan, potongan, dan ukuran yang dibeli. Kalau kurang pas, tukar ukuran tanpa
+                        ribet.</p>
+                </div>
+                <div class="perk-grid">
+                    <div class="perk reveal"><span class="n">01</span>
+                        <div>
+                            <h3>Grade Ori &amp; Player Issue</h3>
+                            <p>Label grade jelas di setiap produk. Bahan dry-fit, bordir rapi, dan potongan yang nyaman
+                                dipakai harian maupun nobar.</p>
+                        </div>
+                    </div>
+                    <div class="perk reveal"><span class="n">02</span>
+                        <div>
+                            <h3>Harga jujur per ukuran</h3>
+                            <p>Harga S sampai XXL ditampilkan langsung. Tidak ada biaya atau ukuran yang disembunyikan
+                                saat checkout.</p>
+                        </div>
+                    </div>
+                    <div class="perk reveal"><span class="n">03</span>
+                        <div>
+                            <h3>Garansi tukar 7 hari</h3>
+                            <p>Kurang pas? Tukar ukuran gratis dalam 7 hari selama jersey belum dicuci dan label masih
+                                lengkap.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimoni">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <div><span class="eyebrow"><i></i>Ulasan pembeli</span>
+                        <h2>Kata <span class="accent">mereka</span></h2>
+                    </div>
+                    <p>Cerita dari tribun, futsal, dan jalanan. Geser kartu untuk membaca ulasan lainnya.</p>
+                </div>
+                <div class="rev-layout">
+                    <aside class="rev-summary reveal">
+                        <div class="rev-score">4.9<span>/5</span></div>
+                        <div class="stars" aria-label="Rating 4.9 dari 5">★★★★★</div>
+                        <p>dari 326 ulasan terverifikasi</p>
+                        <div class="rev-bars">
+                            <div class="rev-bar"><span>5★</span>
+                                <div class="track">
+                                    <div class="fill" style="width:88%"></div>
+                                </div><span>88%</span>
+                            </div>
+                            <div class="rev-bar"><span>4★</span>
+                                <div class="track">
+                                    <div class="fill" style="width:9%"></div>
+                                </div><span>9%</span>
+                            </div>
+                            <div class="rev-bar"><span>3★</span>
+                                <div class="track">
+                                    <div class="fill" style="width:2%"></div>
+                                </div><span>2%</span>
+                            </div>
+                            <div class="rev-bar"><span>2★</span>
+                                <div class="track">
+                                    <div class="fill" style="width:1%"></div>
+                                </div><span>1%</span>
+                            </div>
+                            <div class="rev-bar"><span>1★</span>
+                                <div class="track">
+                                    <div class="fill" style="width:0"></div>
+                                </div><span>0%</span>
+                            </div>
+                        </div>
+                        <div class="rev-verified"><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20 6L9 17l-5-5" />
+                            </svg>Semua ulasan dari pembelian terverifikasi</div>
+                    </aside>
+
+                    <div class="rev-wrap reveal">
+                        <div class="rev-track" id="revTrack">
+                            <article class="rev-card">
+                                <div class="stars">★★★★★</div>
+                                <p>“Jahitannya rapi, warnanya sama persis dengan foto. Dipakai nobar, langsung banyak
+                                    yang nanya belinya di mana.”</p>
+                                <div class="rev-person"><span class="avatar">RA</span>
+                                    <div><b>Rizky A.</b><small>Bandung</small></div><span
+                                        class="verified">Terverifikasi</span>
+                                </div>
+                                <div class="rev-product"><span class="th"><img src="images/opt/11.webp"
+                                            alt="Persib Bandung" loading="lazy"></span>
+                                    <div><b>Persib Bandung · Home</b><small>Ukuran L · Diskon 10%</small></div>
+                                </div>
+                            </article>
+                            <article class="rev-card">
+                                <div class="stars">★★★★★</div>
+                                <p>“Ukuran awal kekecilan, tukar ke XL lewat WhatsApp dan diproses cepat tanpa ribet.
+                                    Bahan adem.”</p>
+                                <div class="rev-person"><span class="avatar">DP</span>
+                                    <div><b>Dimas P.</b><small>Surabaya</small></div><span
+                                        class="verified">Terverifikasi</span>
+                                </div>
+                                <div class="rev-product"><span class="th"><img src="images/opt/2.webp" alt="Liverpool"
+                                            loading="lazy"></span>
+                                    <div><b>Liverpool · Home</b><small>Ukuran XL · Diskon 10%</small></div>
+                                </div>
+                            </article>
+                            <article class="rev-card">
+                                <div class="stars">★★★★★</div>
+                                <p>“Player Issue-nya ringan dan adem dipakai futsal. Pengiriman ke Makassar cuma tiga
+                                    hari.”</p>
+                                <div class="rev-person"><span class="avatar">SN</span>
+                                    <div><b>Sari N.</b><small>Makassar</small></div><span
+                                        class="verified">Terverifikasi</span>
+                                </div>
+                                <div class="rev-product"><span class="th"><img src="images/opt/12.webp"
+                                            alt="Timnas Indonesia" loading="lazy"></span>
+                                    <div><b>Timnas Indonesia · Home</b><small>Ukuran M · Diskon 15%</small></div>
+                                </div>
+                            </article>
+                            <article class="rev-card">
+                                <div class="stars">★★★★★</div>
+                                <p>“Retro Persija-nya detail banget. Kerah dan jahitan terasa beda dari jersey biasa.
+                                    Puas.”</p>
+                                <div class="rev-person"><span class="avatar">FR</span>
+                                    <div><b>Fajar R.</b><small>Jakarta</small></div><span
+                                        class="verified">Terverifikasi</span>
+                                </div>
+                                <div class="rev-product"><span class="th"><img src="images/opt/10.webp"
+                                            alt="Persija Jakarta" loading="lazy"></span>
+                                    <div><b>Persija Jakarta · Retro</b><small>Ukuran L · Diskon 15%</small></div>
+                                </div>
+                            </article>
+                            <article class="rev-card">
+                                <div class="stars">★★★★★</div>
+                                <p>“Pesan dua ukuran berbeda, harganya memang beda dan transparan. Packing rapi, ada
+                                    kartu ucapan.”</p>
+                                <div class="rev-person"><span class="avatar">NK</span>
+                                    <div><b>Nabila K.</b><small>Yogyakarta</small></div><span
+                                        class="verified">Terverifikasi</span>
+                                </div>
+                                <div class="rev-product"><span class="th"><img src="images/opt/3.webp" alt="Arsenal"
+                                            loading="lazy"></span>
+                                    <div><b>Arsenal · Home</b><small>Ukuran S &amp; M</small></div>
+                                </div>
+                            </article>
+                            <article class="rev-card">
+                                <div class="stars">★★★★★</div>
+                                <p>“Bayern-nya original feel, logo bordir rapi. Admin fast response, kasih rekomendasi
+                                    ukuran yang pas.”</p>
+                                <div class="rev-person"><span class="avatar">BS</span>
+                                    <div><b>Bagas S.</b><small>Medan</small></div><span
+                                        class="verified">Terverifikasi</span>
+                                </div>
+                                <div class="rev-product"><span class="th"><img src="images/opt/13.webp"
+                                            alt="Bayern Munich" loading="lazy"></span>
+                                    <div><b>Bayern Munich · Home</b><small>Ukuran XL</small></div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="rev-nav">
+                            <button id="revPrev" aria-label="Ulasan sebelumnya"><svg viewBox="0 0 24 24"
+                                    aria-hidden="true">
+                                    <path d="M15 5l-7 7 7 7" />
+                                </svg></button>
+                            <button id="revNext" aria-label="Ulasan berikutnya"><svg viewBox="0 0 24 24"
+                                    aria-hidden="true">
+                                    <path d="M9 5l7 7-7 7" />
+                                </svg></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="wrap">
+                <div class="cta-inner reveal">
+                    <span class="cta-word" aria-hidden="true">JERZI</span>
+                    <div>
+                        <span class="eyebrow light"><i></i>Siap tampil di tribun?</span>
+                        <h2>Jersey baru.<br><span class="accent">Cerita baru.</span></h2>
+                        <p>Pilih klubmu, pilih ukuranmu, dan biarkan tribun tahu siapa yang kamu bela.</p>
+                    </div>
+                    <div class="cta-actions">
+                        <a href="#katalog" class="btn primary">Mulai belanja <span class="arr">→</span></a>
+                        <a href="https://wa.me/6285703090174" target="_blank" rel="noopener" class="btn ghost">Tanya
+                            admin</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot" id="kontak">
+        <div class="wrap">
+            <div class="fgrid">
+                <div class="foot-brand">
+                    <div class="logo"><span class="logo-mark" aria-hidden="true"></span>JER<b>ZI</b></div>
+                    <p>Jersey klub bola untuk suporter Indonesia. Grade Ori, Player Issue, dan koleksi retro.</p>
+                    <div class="foot-tags"><span>#MerahPutih</span><span>#TribunKita</span></div>
+                </div>
+                <div>
+                    <h4>Kontak</h4>
+                    <ul class="foot-contact">
+                        <li><a href="https://wa.me/6285703090174" target="_blank" rel="noopener"><svg class="fi"
+                                    viewBox="0 0 24 24" aria-hidden="true">
+                                    <path
+                                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.019-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+                                        fill="currentColor" />
+                                    <path
+                                        d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"
+                                        fill="none" stroke="currentColor" stroke-width="1.6" />
+                                </svg>+62 857-0309-0174</a></li>
+                        <li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+                                    fill="none" stroke="currentColor" stroke-width="1.6" />
+                                <circle cx="12" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+                            </svg>Kp. Binong, Curug, Tangerang</li>
+                        <li><a href="https://instagram.com/jerzi.official" target="_blank" rel="noopener"><svg
+                                    class="fi" viewBox="0 0 24 24" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor"
+                                        stroke-width="1.6" />
+                                    <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor"
+                                        stroke-width="1.6" />
+                                    <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+                                </svg>@jerzi.official</a></li>
+                        <li><svg class="fi" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6" />
+                                <path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="1.6"
+                                    stroke-linecap="round" />
+                            </svg>Senin–Sabtu, 09.00–20.00 WIB</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Jelajahi</h4>
+                    <ul>
+                        <li><a href="#katalog">Katalog jersey</a></li>
+                        <li><a href="#kategori">Liga &amp; timnas</a></li>
+                        <li><a href="#tentang">Kenapa JERZI</a></li>
+                        <li><a href="#testimoni">Ulasan pembeli</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Pembayaran &amp; retur</h4>
+                    <p>Transfer Bank, E-Wallet, dan COD. Tukar ukuran gratis maksimal 7 hari setelah barang diterima.
+                    </p>
+                    <div class="pay-dots"><span>Transfer</span><span>E-Wallet</span><span>COD</span></div>
+                </div>
+            </div>
+            <div class="copy"><span>© 2026 JERZI. Semua nama klub dan logo adalah milik pemiliknya
+                    masing-masing.</span><span>Dibuat untuk suporter Indonesia.</span></div>
+        </div>
+    </footer>
+
+    <div class="ov" id="ov"></div>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Detail produk"></div>
+
+    <aside class="drawer" id="drawer" aria-label="Keranjang belanja">
+        <div class="dh">
+            <div>
+                <h3>Keranjang</h3><small id="drawerCount">0 item</small>
+            </div>
+            <div class="dh-actions"><button class="clear-btn" id="clearCart" hidden>Kosongkan</button><button class="ib"
+                    id="closeCart" aria-label="Tutup keranjang"><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18" />
+                    </svg></button></div>
+        </div>
+        <div class="dbody">
+            <div id="items"></div>
+            <div class="ofm" id="ofm" hidden>
+                <h4>Data pengiriman</h4>
+                <div class="fg"><label for="oNama">Nama lengkap</label><input class="in" id="oNama" autocomplete="name"
+                        placeholder="Nama penerima"></div>
+                <div class="fg"><label for="oTelp">Nomor telepon / WhatsApp</label><input class="in" id="oTelp"
+                        type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></div>
+                <div class="fg" id="locFg"><span class="fl">Provinsi, kota, kecamatan, kelurahan</span><button
+                        type="button" class="in locbtn" id="oLokasi"><span id="locTxt" class="ph0">Pilih
+                            lokasi</span><i>›</i></button></div>
+                <div class="fg" id="manBox" hidden><span class="fl">Isi lokasi manual</span><input class="in" id="mProv"
+                        placeholder="Provinsi" autocomplete="address-level1"><input class="in" id="mKab"
+                        placeholder="Kota / Kabupaten" autocomplete="address-level2"><input class="in" id="mKec"
+                        placeholder="Kecamatan"><input class="in" id="mKel" placeholder="Kelurahan / Desa (opsional)">
+                </div>
+                <button type="button" class="lnk" id="manToggle">Daftar wilayah tidak muncul? Isi manual</button>
+                <div class="fg"><label for="oKodePos">Kode pos</label><input class="in" id="oKodePos"
+                        inputmode="numeric" maxlength="5" autocomplete="postal-code"
+                        placeholder="5 digit, contoh: 15810"></div>
+                <div class="fg"><label for="oJalan">Nama jalan, gedung, no. rumah</label><input class="in" id="oJalan"
+                        autocomplete="address-line1" placeholder="Contoh: Kp. Binong RT 01/02 No. 5"></div>
+                <div class="fg"><label for="oDetail">Detail lainnya (opsional)</label><input class="in" id="oDetail"
+                        placeholder="Blok / unit / patokan"></div>
+                <div class="fg"><label for="oCatatan">Catatan (opsional)</label><input class="in" id="oCatatan"
+                        placeholder="Contoh: kirim sebelum hari Sabtu"></div>
+                <div class="fg"><span class="fl">Metode pembayaran</span>
+                    <div class="chips" id="payOpts"><button type="button" class="chip" data-p="Transfer Bank">Transfer
+                            Bank</button><button type="button" class="chip" data-p="E-Wallet">E-Wallet</button><button
+                            type="button" class="chip" data-p="COD">COD</button></div>
+                    <small id="payNote"></small>
+                </div>
+                <div class="err" id="ofErr"></div>
+            </div>
+        </div>
+        <div class="df">
+            <div class="sumrow"><span>Subtotal</span><b id="subtotal">Rp 0</b></div>
+            <div class="sumrow disc" id="discRow" hidden><span>Diskon</span><b id="discount">−Rp 0</b></div>
+            <div class="tot"><span>Total</span><b id="total">Rp 0</b></div>
+            <button class="btn primary" id="checkout" disabled>Checkout via WhatsApp</button>
+            <small class="df-note">Harga sudah termasuk diskon. Ongkir dikonfirmasi admin.</small>
+        </div>
+    </aside>
+
+    <div class="pk" id="pk" role="dialog" aria-modal="true" aria-label="Pilih lokasi">
+        <div class="pkh"><button class="ib" id="pkBack" aria-label="Kembali"><svg viewBox="0 0 24 24"
+                    aria-hidden="true">
+                    <path d="M15 5l-7 7 7 7" />
+                </svg></button><input class="in" id="pkQ" type="search" placeholder="Cari provinsi, kota, kecamatan..."
+                autocomplete="off"></div>
+        <div class="pks" id="pkSteps"></div>
+        <div class="pkl" id="pkList"></div>
     </div>
-    <select class="in" id="fClub" aria-label="Filter klub"></select>
-    <select class="in" id="fLiga" aria-label="Filter liga"></select>
-    <select class="in" id="fPrice" aria-label="Filter harga">
-     <option value="0">Semua harga</option>
-     <option value="1">Di bawah Rp 350.000</option>
-     <option value="2">Rp 350.000 – 450.000</option>
-     <option value="3">Di atas Rp 450.000</option>
-    </select>
-    <select class="in" id="fSort" aria-label="Urutkan produk">
-     <option value="featured">Pilihan JERZI</option>
-     <option value="new">Terbaru</option>
-     <option value="low">Harga terendah</option>
-     <option value="high">Harga tertinggi</option>
-     <option value="disc">Diskon terbesar</option>
-    </select>
-   </div>
-   <div class="filter-row sub-row">
-    <div class="chips" id="tags">
-     <button class="chip on" data-tag="">Semua</button>
-     <button class="chip" data-tag="promo">Lagi diskon</button>
-     <button class="chip" data-tag="retro">Koleksi retro</button>
-     <button class="chip" data-tag="player">Player Issue</button>
-    </div>
-    <div class="toolbar-meta"><span id="resCount">26 jersey ditemukan</span><button id="reset">Reset filter</button></div>
-   </div>
-  </div>
 
-  <div class="grid" id="grid"></div>
-  <div class="more-wrap"><button class="btn ghost" id="more" hidden>Muat lebih banyak</button></div>
- </div>
-</section>
+    <div class="toast" id="toast" role="status"></div>
+    <button class="top" id="top" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg></button>
 
-<section class="perks" id="tentang">
- <div class="wrap">
-  <div class="section-head reveal">
-   <div><span class="eyebrow light"><i></i>Kenapa JERZI</span><h2>Bukan sekadar <span>jersey</span></h2></div>
-   <p>Kamu tahu persis bahan, potongan, dan ukuran yang dibeli. Kalau kurang pas, tukar ukuran tanpa ribet.</p>
-  </div>
-  <div class="perk-grid">
-   <div class="perk reveal"><span class="n">01</span><div><h3>Grade Ori &amp; Player Issue</h3><p>Label grade jelas di setiap produk. Bahan dry-fit, bordir rapi, dan potongan yang nyaman dipakai harian maupun nobar.</p></div></div>
-   <div class="perk reveal"><span class="n">02</span><div><h3>Harga jujur per ukuran</h3><p>Harga S sampai XXL ditampilkan langsung. Tidak ada biaya atau ukuran yang disembunyikan saat checkout.</p></div></div>
-   <div class="perk reveal"><span class="n">03</span><div><h3>Garansi tukar 7 hari</h3><p>Kurang pas? Tukar ukuran gratis dalam 7 hari selama jersey belum dicuci dan label masih lengkap.</p></div></div>
-  </div>
- </div>
-</section>
-
-<section id="testimoni">
- <div class="wrap">
-  <div class="section-head reveal">
-   <div><span class="eyebrow"><i></i>Ulasan pembeli</span><h2>Kata <span class="accent">mereka</span></h2></div>
-   <p>Cerita dari tribun, futsal, dan jalanan. Geser kartu untuk membaca ulasan lainnya.</p>
-  </div>
-  <div class="rev-layout">
-   <aside class="rev-summary reveal">
-    <div class="rev-score">4.9<span>/5</span></div>
-    <div class="stars" aria-label="Rating 4.9 dari 5">★★★★★</div>
-    <p>dari 326 ulasan terverifikasi</p>
-    <div class="rev-bars">
-     <div class="rev-bar"><span>5★</span><div class="track"><div class="fill" style="width:88%"></div></div><span>88%</span></div>
-     <div class="rev-bar"><span>4★</span><div class="track"><div class="fill" style="width:9%"></div></div><span>9%</span></div>
-     <div class="rev-bar"><span>3★</span><div class="track"><div class="fill" style="width:2%"></div></div><span>2%</span></div>
-     <div class="rev-bar"><span>2★</span><div class="track"><div class="fill" style="width:1%"></div></div><span>1%</span></div>
-     <div class="rev-bar"><span>1★</span><div class="track"><div class="fill" style="width:0"></div></div><span>0%</span></div>
-    </div>
-    <div class="rev-verified"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Semua ulasan dari pembelian terverifikasi</div>
-   </aside>
-
-   <div class="rev-wrap reveal">
-    <div class="rev-track" id="revTrack">
-     <article class="rev-card">
-      <div class="stars">★★★★★</div>
-      <p>“Jahitannya rapi, warnanya sama persis dengan foto. Dipakai nobar, langsung banyak yang nanya belinya di mana.”</p>
-      <div class="rev-person"><span class="avatar">RA</span><div><b>Rizky A.</b><small>Bandung</small></div><span class="verified">Terverifikasi</span></div>
-      <div class="rev-product"><span class="th"><img src="images/opt/11.jpg" alt="Persib Bandung" loading="lazy"></span><div><b>Persib Bandung · Home</b><small>Ukuran L · Diskon 10%</small></div></div>
-     </article>
-     <article class="rev-card">
-      <div class="stars">★★★★★</div>
-      <p>“Ukuran awal kekecilan, tukar ke XL lewat WhatsApp dan diproses cepat tanpa ribet. Bahan adem.”</p>
-      <div class="rev-person"><span class="avatar">DP</span><div><b>Dimas P.</b><small>Surabaya</small></div><span class="verified">Terverifikasi</span></div>
-      <div class="rev-product"><span class="th"><img src="images/opt/2.jpg" alt="Liverpool" loading="lazy"></span><div><b>Liverpool · Home</b><small>Ukuran XL · Diskon 10%</small></div></div>
-     </article>
-     <article class="rev-card">
-      <div class="stars">★★★★★</div>
-      <p>“Player Issue-nya ringan dan adem dipakai futsal. Pengiriman ke Makassar cuma tiga hari.”</p>
-      <div class="rev-person"><span class="avatar">SN</span><div><b>Sari N.</b><small>Makassar</small></div><span class="verified">Terverifikasi</span></div>
-      <div class="rev-product"><span class="th"><img src="images/opt/12.jpg" alt="Timnas Indonesia" loading="lazy"></span><div><b>Timnas Indonesia · Home</b><small>Ukuran M · Diskon 15%</small></div></div>
-     </article>
-     <article class="rev-card">
-      <div class="stars">★★★★★</div>
-      <p>“Retro Persija-nya detail banget. Kerah dan jahitan terasa beda dari jersey biasa. Puas.”</p>
-      <div class="rev-person"><span class="avatar">FR</span><div><b>Fajar R.</b><small>Jakarta</small></div><span class="verified">Terverifikasi</span></div>
-      <div class="rev-product"><span class="th"><img src="images/opt/10.jpg" alt="Persija Jakarta" loading="lazy"></span><div><b>Persija Jakarta · Retro</b><small>Ukuran L · Diskon 15%</small></div></div>
-     </article>
-     <article class="rev-card">
-      <div class="stars">★★★★★</div>
-      <p>“Pesan dua ukuran berbeda, harganya memang beda dan transparan. Packing rapi, ada kartu ucapan.”</p>
-      <div class="rev-person"><span class="avatar">NK</span><div><b>Nabila K.</b><small>Yogyakarta</small></div><span class="verified">Terverifikasi</span></div>
-      <div class="rev-product"><span class="th"><img src="images/opt/3.jpg" alt="Arsenal" loading="lazy"></span><div><b>Arsenal · Home</b><small>Ukuran S &amp; M</small></div></div>
-     </article>
-     <article class="rev-card">
-      <div class="stars">★★★★★</div>
-      <p>“Bayern-nya original feel, logo bordir rapi. Admin fast response, kasih rekomendasi ukuran yang pas.”</p>
-      <div class="rev-person"><span class="avatar">BS</span><div><b>Bagas S.</b><small>Medan</small></div><span class="verified">Terverifikasi</span></div>
-      <div class="rev-product"><span class="th"><img src="images/opt/13.jpg" alt="Bayern Munich" loading="lazy"></span><div><b>Bayern Munich · Home</b><small>Ukuran XL</small></div></div>
-     </article>
-    </div>
-    <div class="rev-nav">
-     <button id="revPrev" aria-label="Ulasan sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-     <button id="revNext" aria-label="Ulasan berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="cta">
- <div class="wrap">
-  <div class="cta-inner reveal">
-   <span class="cta-word" aria-hidden="true">JERZI</span>
-   <div>
-    <span class="eyebrow light"><i></i>Siap tampil di tribun?</span>
-    <h2>Jersey baru.<br><span class="accent">Cerita baru.</span></h2>
-    <p>Pilih klubmu, pilih ukuranmu, dan biarkan tribun tahu siapa yang kamu bela.</p>
-   </div>
-   <div class="cta-actions">
-    <a href="#katalog" class="btn primary">Mulai belanja <span class="arr">→</span></a>
-    <a href="https://wa.me/6285703090174" target="_blank" rel="noopener" class="btn ghost">Tanya admin</a>
-   </div>
-  </div>
- </div>
-</section>
-</main>
-
-<footer class="foot" id="kontak">
- <div class="wrap">
-  <div class="fgrid">
-   <div class="foot-brand">
-    <div class="logo"><span class="logo-mark" aria-hidden="true"></span>JER<b>ZI</b></div>
-    <p>Jersey klub bola untuk suporter Indonesia. Grade Ori, Player Issue, dan koleksi retro.</p>
-    <div class="foot-tags"><span>#MerahPutih</span><span>#TribunKita</span></div>
-   </div>
-   <div><h4>Kontak</h4><ul><li><a href="https://wa.me/6285703090174">WhatsApp 0857-0309-0174</a></li><li>Kp. Binong, Curug, Tangerang</li><li>halo@jerzi.id</li><li>Senin–Sabtu, 09.00–20.00 WIB</li></ul></div>
-   <div><h4>Jelajahi</h4><ul><li><a href="#katalog">Katalog jersey</a></li><li><a href="#kategori">Liga &amp; timnas</a></li><li><a href="#tentang">Kenapa JERZI</a></li><li><a href="#testimoni">Ulasan pembeli</a></li></ul></div>
-   <div><h4>Pembayaran &amp; retur</h4><p>Transfer Bank, QRIS, E-Wallet, dan COD. Tukar ukuran gratis maksimal 7 hari setelah barang diterima.</p><div class="pay-dots"><span>Transfer</span><span>QRIS</span><span>E-Wallet</span><span>COD</span></div></div>
-  </div>
-  <div class="copy"><span>© 2026 JERZI. Semua nama klub dan logo adalah milik pemiliknya masing-masing.</span><span>Dibuat untuk suporter Indonesia.</span></div>
- </div>
-</footer>
-
-<div class="ov" id="ov"></div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Detail produk"></div>
-
-<aside class="drawer" id="drawer" aria-label="Keranjang belanja">
- <div class="dh">
-  <div><h3>Keranjang</h3><small id="drawerCount">0 item</small></div>
-  <div class="dh-actions"><button class="clear-btn" id="clearCart" hidden>Kosongkan</button><button class="ib" id="closeCart" aria-label="Tutup keranjang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
- </div>
- <div class="dbody">
-  <div id="items"></div>
-  <div class="ofm" id="ofm" hidden>
-   <h4>Data pengiriman</h4>
-   <div class="fg"><label for="oNama">Nama lengkap</label><input class="in" id="oNama" autocomplete="name" placeholder="Nama penerima"></div>
-   <div class="fg"><label for="oTelp">Nomor telepon / WhatsApp</label><input class="in" id="oTelp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"></div>
-   <div class="fg" id="locFg"><span class="fl">Provinsi, kota, kecamatan, kelurahan</span><button type="button" class="in locbtn" id="oLokasi"><span id="locTxt" class="ph0">Pilih lokasi</span><i>›</i></button></div>
-   <div class="fg" id="manBox" hidden><span class="fl">Isi lokasi manual</span><input class="in" id="mProv" placeholder="Provinsi" autocomplete="address-level1"><input class="in" id="mKab" placeholder="Kota / Kabupaten" autocomplete="address-level2"><input class="in" id="mKec" placeholder="Kecamatan"><input class="in" id="mKel" placeholder="Kelurahan / Desa (opsional)"></div>
-   <button type="button" class="lnk" id="manToggle">Daftar wilayah tidak muncul? Isi manual</button>
-   <div class="fg"><label for="oKodePos">Kode pos</label><input class="in" id="oKodePos" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="5 digit, contoh: 15810"></div>
-   <div class="fg"><label for="oJalan">Nama jalan, gedung, no. rumah</label><input class="in" id="oJalan" autocomplete="address-line1" placeholder="Contoh: Kp. Binong RT 01/02 No. 5"></div>
-   <div class="fg"><label for="oDetail">Detail lainnya (opsional)</label><input class="in" id="oDetail" placeholder="Blok / unit / patokan"></div>
-   <div class="fg"><label for="oCatatan">Catatan (opsional)</label><input class="in" id="oCatatan" placeholder="Contoh: kirim sebelum hari Sabtu"></div>
-   <div class="fg"><span class="fl">Metode pembayaran</span>
-    <div class="chips" id="payOpts"><button type="button" class="chip" data-p="Transfer Bank">Transfer Bank</button><button type="button" class="chip" data-p="QRIS">QRIS</button><button type="button" class="chip" data-p="E-Wallet">E-Wallet</button><button type="button" class="chip" data-p="COD">COD</button></div>
-    <small id="payNote"></small>
-   </div>
-   <div class="err" id="ofErr"></div>
-  </div>
- </div>
- <div class="df">
-  <div class="sumrow"><span>Subtotal</span><b id="subtotal">Rp 0</b></div>
-  <div class="sumrow disc" id="discRow" hidden><span>Diskon</span><b id="discount">−Rp 0</b></div>
-  <div class="tot"><span>Total</span><b id="total">Rp 0</b></div>
-  <button class="btn primary" id="checkout" disabled>Checkout via WhatsApp</button>
-  <small class="df-note">Harga sudah termasuk diskon. Ongkir dikonfirmasi admin.</small>
- </div>
-</aside>
-
-<div class="pk" id="pk" role="dialog" aria-modal="true" aria-label="Pilih lokasi">
- <div class="pkh"><button class="ib" id="pkBack" aria-label="Kembali"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><input class="in" id="pkQ" type="search" placeholder="Cari provinsi, kota, kecamatan..." autocomplete="off"></div>
- <div class="pks" id="pkSteps"></div>
- <div class="pkl" id="pkList"></div>
-</div>
-
-<div class="toast" id="toast" role="status"></div>
-<button class="top" id="top" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-
-<script src="app.js"></script>
+    <script src="app.js"></script>
 </body>
+
 </html>
