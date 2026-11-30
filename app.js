@@ -251,7 +251,7 @@ function retroLogoSVG(p){
 }
 
 function galleryFor(p){
- const backSrc=p.retro?`images/retro-back/${p.id}-back.jpg`:`images/detail/${p.id}-2.jpg`;
+ const backSrc=p.retro?`images/retro-back/${p.id}-back.webp`:`images/detail/${p.id}-2.webp`;
  if(p.img.length){
   return [
    {t:'img',src:p.img[0],label:'Tampilan depan'},
