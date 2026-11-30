@@ -10,8 +10,13 @@
     <meta name="theme-color" content="#e4202b">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="images/opt/12.webp" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap"
+            rel="stylesheet">
+    </noscript>
     <link rel="stylesheet" href="styles.css">
     <noscript>
         <style>
@@ -91,8 +96,9 @@
                     <figure class="hero-card" id="heroCard">
                         <div class="hero-photo">
                             <div class="hero-art" id="heroArt" aria-hidden="true"></div>
-                            <img id="heroImg" src="images/opt/12.webp" alt="Jersey Timnas Indonesia" loading="eager"
-                                decoding="async" onerror="this.remove()">
+                            <img id="heroImg" src="images/opt/12.webp" alt="Jersey Timnas Indonesia" width="600"
+                                height="600" loading="eager" fetchpriority="high" decoding="async"
+                                onerror="imgFallback(this,12,0)">
                             <figcaption class="hero-cap">
                                 <div><b id="heroName">Timnas Indonesia · Home</b><span id="heroPrice">Rp 399.000</span>
                                 </div>
@@ -272,7 +278,8 @@
                                         class="verified">Terverifikasi</span>
                                 </div>
                                 <div class="rev-product"><span class="th"><img src="images/opt/11.webp"
-                                            alt="Persib Bandung" loading="lazy"></span>
+                                            alt="Persib Bandung" width="40" height="40" loading="lazy"
+                                            decoding="async"></span>
                                     <div><b>Persib Bandung · Home</b><small>Ukuran L · Diskon 10%</small></div>
                                 </div>
                             </article>
@@ -285,7 +292,7 @@
                                         class="verified">Terverifikasi</span>
                                 </div>
                                 <div class="rev-product"><span class="th"><img src="images/opt/2.webp" alt="Liverpool"
-                                            loading="lazy"></span>
+                                            width="40" height="40" loading="lazy" decoding="async"></span>
                                     <div><b>Liverpool · Home</b><small>Ukuran XL · Diskon 10%</small></div>
                                 </div>
                             </article>
@@ -298,7 +305,8 @@
                                         class="verified">Terverifikasi</span>
                                 </div>
                                 <div class="rev-product"><span class="th"><img src="images/opt/12.webp"
-                                            alt="Timnas Indonesia" loading="lazy"></span>
+                                            alt="Timnas Indonesia" width="40" height="40" loading="lazy"
+                                            decoding="async"></span>
                                     <div><b>Timnas Indonesia · Home</b><small>Ukuran M · Diskon 15%</small></div>
                                 </div>
                             </article>
@@ -311,7 +319,8 @@
                                         class="verified">Terverifikasi</span>
                                 </div>
                                 <div class="rev-product"><span class="th"><img src="images/opt/10.webp"
-                                            alt="Persija Jakarta" loading="lazy"></span>
+                                            alt="Persija Jakarta" width="40" height="40" loading="lazy"
+                                            decoding="async"></span>
                                     <div><b>Persija Jakarta · Retro</b><small>Ukuran L · Diskon 15%</small></div>
                                 </div>
                             </article>
@@ -324,7 +333,7 @@
                                         class="verified">Terverifikasi</span>
                                 </div>
                                 <div class="rev-product"><span class="th"><img src="images/opt/3.webp" alt="Arsenal"
-                                            loading="lazy"></span>
+                                            width="40" height="40" loading="lazy" decoding="async"></span>
                                     <div><b>Arsenal · Home</b><small>Ukuran S &amp; M</small></div>
                                 </div>
                             </article>
@@ -337,7 +346,8 @@
                                         class="verified">Terverifikasi</span>
                                 </div>
                                 <div class="rev-product"><span class="th"><img src="images/opt/13.webp"
-                                            alt="Bayern Munich" loading="lazy"></span>
+                                            alt="Bayern Munich" width="40" height="40" loading="lazy"
+                                            decoding="async"></span>
                                     <div><b>Bayern Munich · Home</b><small>Ukuran XL</small></div>
                                 </div>
                             </article>
@@ -509,7 +519,7 @@
             <path d="M12 19V5M5 12l7-7 7 7" />
         </svg></button>
 
-    <script src="app.js"></script>
+    <script src="app.js" defer></script>
 </body>
 
 </html>

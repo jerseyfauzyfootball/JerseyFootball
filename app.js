@@ -54,8 +54,7 @@ P.forEach(p=>{
  p.off=Number(p.off)||0;
  p.sale=p.off?roundK(p.price*(1-p.off/100)):p.price;
  p.was=p.off?p.price:0;
- const hasDetail=p.id>=1&&p.id<=19;
- p.img=PHOTOS[p.id]?(hasDetail?[PHOTOS[p.id],`images/detail/${p.id}-2.webp`,`images/detail/${p.id}-1.webp`]:[PHOTOS[p.id]]):[];
+ p.img=PHOTOS[p.id]?[PHOTOS[p.id]]:[];
 });
 
 const sizePrice=(p,s)=>p.sale+(SIZE_ADD[s]||0);
@@ -111,8 +110,11 @@ function imgFallback(el,id,view=0){
 
 const HERO=P.find(p=>p.id===12)||P[0];
 const heroSize=HERO.sz.includes('M')?'M':minSize(HERO);
-$('#heroArt').innerHTML=jerseySVG(HERO,0);
-$('#heroImg').src=HERO.img[0]||'';
+if(!HERO.img.length)$('#heroArt').innerHTML=jerseySVG(HERO,0);
+else{
+ const hi=$('#heroImg');
+ if(hi.getAttribute('src')!==HERO.img[0])hi.src=HERO.img[0];
+}
 $('#heroName').textContent=`${HERO.club} · ${HERO.type} ${HERO.season}`;
 $('#heroPrice').textContent=rp(sizePrice(HERO,heroSize));
 $('#heroOff').textContent=HERO.off?`−${HERO.off}%`:'';
@@ -127,12 +129,12 @@ const CART_KEY='jerzi_cart_v2';
 
 function cardMedia(p){
  return p.img.length
-  ? `<img src="${p.img[0]}" alt="Jersey ${esc(p.club)} ${esc(p.type)} ${esc(p.season)}" loading="lazy" onerror="imgFallback(this,${p.id},0)">`
+  ? `<img src="${p.img[0]}" alt="Jersey ${esc(p.club)} ${esc(p.type)} ${esc(p.season)}" width="600" height="600" loading="lazy" decoding="async" onerror="imgFallback(this,${p.id},0)">`
   : jerseySVG(p,0);
 }
 function thumbMarkup(p){
  return p.img.length
-  ? `<img src="${p.img[0]}" alt="${esc(p.club)}" loading="lazy" onerror="imgFallback(this,${p.id},0)">`
+  ? `<img src="${p.img[0]}" alt="${esc(p.club)}" width="64" height="76" loading="lazy" decoding="async" onerror="imgFallback(this,${p.id},0)">`
   : jerseySVG(p,0);
 }
 function backSrcFor(p){
@@ -150,8 +152,16 @@ function hoverFallback(el,id){
 }
 function hoverMarkup(p){
  const src=backSrcFor(p);
- if(src)return `<img class="hover-img" src="${src}" alt="Jersey ${esc(p.club)} punggung" loading="lazy" onerror="hoverFallback(this,${p.id})">`;
+ if(src)return `<img class="hover-img" data-src="${src}" alt="" width="600" height="600" decoding="async" onerror="hoverFallback(this,${p.id})">`;
  return `<div class="hover-img hover-svg">${jerseySVG(p,1)}</div>`;
+}
+function hydrateHover(m){
+ const img=m&&m.querySelector('img.hover-img[data-src]');
+ if(!img)return;
+ img.onload=()=>img.classList.add('ready');
+ img.src=img.dataset.src;
+ img.removeAttribute('data-src');
+ if(img.complete&&img.naturalWidth)img.classList.add('ready');
 }
 function card(p,i,animate=true){
  const s=minSize(p), pr=sizePrice(p,s), was=sizeWas(p,s);
@@ -211,6 +221,7 @@ $('#tags').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;F.tag=b.da
 $('#reset').onclick=resetFilters;
 $('#more').onclick=()=>{shown+=8;render(false)};
 $('#cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;F.liga=F.liga===b.dataset.l?'':b.dataset.l;$('#fLiga').value=F.liga;refilter();if(F.liga)document.querySelector('#katalog').scrollIntoView({behavior:'smooth'})};
+$('#grid').addEventListener('pointerover',e=>{const m=e.target.closest('.card-media');if(m)hydrateHover(m)},{passive:true});
 $('#grid').onclick=e=>{
  if(e.target.closest('[data-reset]')){resetFilters();return}
  const buy=e.target.closest('[data-buy]');
@@ -219,57 +230,8 @@ $('#grid').onclick=e=>{
  if(open)openModal(+open.dataset.open);
 };
 
-function retroLogoSVG(p){
- const u='rl'+(uid++);
- const c1=p.c1||'#c8102e', c2=p.c2||'#111111', tx=p.tx||'#ffffff';
- const initials=esc(p.club.split(' ').map(w=>w[0]).join('').slice(0,3));
- const clubName=esc(p.club.toUpperCase());
- const seasonText=esc(p.season);
- const sponsorText=esc(p.sponsor||'');
- // Retro aged paper background
- const bg=`<defs>
-  <radialGradient id="rbg${u}" cx="50%" cy="50%" r="70%">
-   <stop offset="0" stop-color="#2a1a0a"/>
-   <stop offset="1" stop-color="#0d0905"/>
-  </radialGradient>
-  <radialGradient id="rglow${u}" cx="50%" cy="50%" r="55%">
-   <stop offset="0" stop-color="${c1}" stop-opacity=".28"/>
-   <stop offset="1" stop-color="${c1}" stop-opacity="0"/>
-  </radialGradient>
-  <filter id="blur${u}"><feGaussianBlur stdDeviation="8"/></filter>
- </defs>
- <rect width="260" height="310" fill="url(#rbg${u})"/>
- <rect width="260" height="310" fill="url(#rglow${u})"/>`;
- // Decorative ring behind crest
- const ring=`<circle cx="130" cy="148" r="90" fill="none" stroke="${c1}" stroke-opacity=".12" stroke-width="28"/>
- <circle cx="130" cy="148" r="90" fill="none" stroke="${tx}" stroke-opacity=".06" stroke-width="1"/>
- <circle cx="130" cy="148" r="62" fill="${c1}" fill-opacity=".1" stroke="${c1}" stroke-opacity=".3" stroke-width="1.5"/>`;
- // Shield crest (larger, centred)
- const shield=`<g transform="translate(130 148)">
-  <path d="M-38 -48 H38 V14 Q0 48 -38 14 Z" fill="${c1}" stroke="${tx}" stroke-opacity=".5" stroke-width="2"/>
-  <path d="M-38 -48 H38 V14 Q0 48 -38 14 Z" fill="url(#rglow${u})" opacity=".6"/>
-  <text y="-14" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="28" fill="${tx}" letter-spacing="1" opacity=".95">${initials}</text>
-  <path d="M0 -58 l3.6 7.3 8.1 1.2-5.8 5.7 1.4 8.1-7.3-3.8-7.3 3.8 1.4-8.1-5.8-5.7 8.1-1.2z" fill="#f5d020" opacity=".9"/>
-  <text y="34" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="600" font-size="6" fill="${tx}" letter-spacing="2" opacity=".7">FOOTBALL CLUB</text>
- </g>`;
- // Corner decorations
- const corners=`<path d="M18 18 L42 18 L18 42 Z" fill="${c1}" opacity=".3"/>
- <path d="M242 18 L218 18 L242 42 Z" fill="${c1}" opacity=".3"/>
- <path d="M18 292 L42 292 L18 268 Z" fill="${c1}" opacity=".3"/>
- <path d="M242 292 L218 292 L242 268 Z" fill="${c1}" opacity=".3"/>`;
- // Top & bottom text
- const labels2=`<text x="130" y="52" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="11" fill="${tx}" letter-spacing="4" opacity=".5">JERZI · RETRO CLASSIC</text>
- <text x="130" y="68" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="22" fill="${tx}" letter-spacing="2" opacity=".9">${clubName}</text>
- <text x="130" y="246" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="14" fill="${tx}" letter-spacing="3" opacity=".8">${seasonText}</text>
- <text x="130" y="264" text-anchor="middle" font-family="Barlow,sans-serif" font-size="9" fill="${tx}" letter-spacing="2" opacity=".5">${sponsorText}</text>
- <path d="M50 240 H210" stroke="${tx}" stroke-opacity=".15" stroke-width="1"/>
- <path d="M50 76 H210" stroke="${tx}" stroke-opacity=".15" stroke-width="1"/>
- <text x="130" y="290" text-anchor="middle" font-family="Barlow,sans-serif" font-size="6" fill="${tx}" letter-spacing="2" opacity=".35">GRADE ${esc(p.grade).toUpperCase()}</text>`;
- return `<svg viewBox="0 0 260 310" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Detail logo ${esc(p.club)}">${bg}${corners}${ring}${shield}${labels2}</svg>`;
-}
-
 function galleryFor(p){
- const backSrc=p.retro?`images/retro-back/${p.id}-back.webp`:`images/detail/${p.id}-2.webp`;
+ const backSrc=backSrcFor(p);
  if(p.img.length){
   return [
    {t:'img',src:p.img[0],label:'Tampilan depan'},
@@ -279,13 +241,13 @@ function galleryFor(p){
  return [{t:'svg',v:0,label:'Tampilan depan'}];
 }
 function viewMarkup(p,g){
- if(g.t==='img')return `<img src="${g.src}" alt="Jersey ${esc(p.club)} ${esc(g.label)}" loading="lazy" onerror="imgFallback(this,${p.id},0)">`;
- if(g.t==='back')return `<img src="${g.src}" alt="Jersey ${esc(p.club)} punggung" loading="lazy" onerror="hideBackTab(this)">`;
+ if(g.t==='img')return `<img src="${g.src}" alt="Jersey ${esc(p.club)} ${esc(g.label)}" width="600" height="600" decoding="async" onerror="imgFallback(this,${p.id},0)">`;
+ if(g.t==='back')return `<img src="${g.src}" alt="Jersey ${esc(p.club)} punggung" width="680" height="680" decoding="async" onerror="hideBackTab(this)">`;
  return jerseySVG(p,g.v);
 }
 function thumbView(p,g){
- if(g.t==='img')return `<img src="${g.src}" alt="" loading="lazy" onerror="imgFallback(this,${p.id},0)">`;
- if(g.t==='back')return `<img src="${g.src}" alt="" loading="lazy" onerror="hideBackTab(this)">`;
+ if(g.t==='img')return `<img src="${g.src}" alt="" width="62" height="62" loading="lazy" decoding="async" onerror="imgFallback(this,${p.id},0)">`;
+ if(g.t==='back')return `<img src="${g.src}" alt="" width="62" height="62" loading="lazy" decoding="async" onerror="hideBackTab(this)">`;
  return jerseySVG(p,g.v);
 }
 function hideBackTab(el){
@@ -560,10 +522,8 @@ $('#heroView').onclick=()=>openModal(12,true);
 let tt;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
 
-let io;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.07,rootMargin:'0px 0px -40px'});
 function observe(){
- if(io)io.disconnect();
- io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.07,rootMargin:'0px 0px -40px'});
  $$('.reveal:not(.show),.card:not(.show)').forEach(el=>io.observe(el));
 }
 const revTrack=$('#revTrack');
@@ -571,22 +531,34 @@ $('#revPrev').onclick=()=>revTrack.scrollBy({left:-revTrack.clientWidth*.82,beha
 $('#revNext').onclick=()=>revTrack.scrollBy({left:revTrack.clientWidth*.82,behavior:'smooth'});
 
 const prog=$('#progress'),topBtn=$('#top');
+let sTick=0;
 window.addEventListener('scroll',()=>{
- const h=document.documentElement;
- const pct=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
- prog.style.width=(pct*100)+'%';
- topBtn.classList.toggle('show',h.scrollTop>680);
+ if(sTick)return;
+ sTick=requestAnimationFrame(()=>{
+  sTick=0;
+  const h=document.documentElement;
+  const pct=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  prog.style.width=(pct*100)+'%';
+  topBtn.classList.toggle('show',h.scrollTop>680);
+ });
 },{passive:true});
 topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 
 if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const stage=document.querySelector('.stage'),hc=$('#heroCard');
+ let rect=null,pTick=0,lx=0,ly=0;
+ stage.addEventListener('pointerenter',()=>{rect=stage.getBoundingClientRect()},{passive:true});
  stage.addEventListener('pointermove',e=>{
-  const r=stage.getBoundingClientRect();
-  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  hc.style.transform=`rotate(${2.5-x*4}deg) translate(${x*8}px,${y*8-4}px)`;
- });
- stage.addEventListener('pointerleave',()=>{hc.style.transform=''});
+  lx=e.clientX;ly=e.clientY;
+  if(pTick)return;
+  pTick=requestAnimationFrame(()=>{
+   pTick=0;
+   const r=rect||stage.getBoundingClientRect();
+   const x=(lx-r.left)/r.width-.5,y=(ly-r.top)/r.height-.5;
+   hc.style.transform=`rotate(${2.5-x*4}deg) translate(${x*8}px,${y*8-4}px)`;
+  });
+ },{passive:true});
+ stage.addEventListener('pointerleave',()=>{rect=null;if(pTick){cancelAnimationFrame(pTick);pTick=0}hc.style.transform=''},{passive:true});
 }
 
 loadCart();
